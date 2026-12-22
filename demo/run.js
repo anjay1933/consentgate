@@ -1,0 +1,12 @@
+import { createGate } from "../src/gate.js";
+import { connectT3n } from "../src/t3n.js";
+const gate = createGate();
+console.log("T3N:", (await connectT3n()).status);
+console.log(gate.grant({ agentDid: "did:t3n:agent-demo", actions: ["pay_api", "submit_kyc"], maxPerActionUsd: 2, maxTotalUsd: 5, ttlSeconds: 3600, allowedHosts: ["api.example.com"] }));
+console.log("allowed pay:", gate.act({ agentDid: "did:t3n:agent-demo", action: "pay_api", url: "https://api.example.com/data", amountUsd: 1.5, payload: "account {{user.account_no}}", grantedFields: ["user.account_no"] }));
+console.log("denied host:", gate.act({ agentDid: "did:t3n:agent-demo", action: "pay_api", url: "https://evil.example.net/x", amountUsd: 1 }));
+console.log("denied placeholder:", gate.act({ agentDid: "did:t3n:agent-demo", action: "submit_kyc", payload: "passport {{user.passport_no}}", grantedFields: [] }));
+console.log("denied over cap:", gate.act({ agentDid: "did:t3n:agent-demo", action: "pay_api", url: "https://api.example.com/data", amountUsd: 99 }));
+gate.revoke("did:t3n:agent-demo");
+console.log("denied after revoke:", gate.act({ agentDid: "did:t3n:agent-demo", action: "pay_api", url: "https://api.example.com/data", amountUsd: 0.5 }));
+console.log(JSON.stringify(gate.dashboard(), null, 2));
