@@ -1,0 +1,75 @@
+
+> consentgate@0.1.0 demo
+> node demo/run.js
+
+T3N: not_configured
+{
+  agentDid: 'did:t3n:agent-demo',
+  actions: [ 'pay_api', 'submit_kyc' ],
+  maxPerActionUsd: 2,
+  maxTotalUsd: 5,
+  spentUsd: 0,
+  remainingUsd: 5,
+  expiresAt: '2026-12-13T06:08:20.486Z',
+  revoked: false,
+  calls: 0,
+  ledger: []
+}
+allowed pay: {
+  allowed: true,
+  entry: {
+    action: 'pay_api',
+    url: 'https://api.example.com/data',
+    amountUsd: 1.5,
+    at: '2026-12-13T05:08:20.489Z'
+  },
+  spentUsd: 1.5,
+  remainingUsd: 3.5
+}
+denied host: {
+  allowed: false,
+  reason: 'endpoint_forbidden',
+  host: 'evil.example.net'
+}
+denied placeholder: {
+  allowed: false,
+  reason: 'placeholder_not_granted',
+  denied: [ 'user.passport_no' ]
+}
+denied over cap: { allowed: false, reason: 'per_action_limit_exceeded', limitUsd: 2 }
+denied after revoke: { allowed: false, reason: 'grant_revoked' }
+{
+  "uniqueAgentDids": 1,
+  "totalDecisions": 5,
+  "allowed": 1,
+  "denied": 4,
+  "audit": {
+    "ok": true,
+    "entries": 7,
+    "head": "5c42289d2b40578476ecd1f67ab03d8eae7497ff4cb6e346b752484fb094860b"
+  },
+  "grants": [
+    {
+      "agentDid": "did:t3n:agent-demo",
+      "actions": [
+        "pay_api",
+        "submit_kyc"
+      ],
+      "maxPerActionUsd": 2,
+      "maxTotalUsd": 5,
+      "spentUsd": 1.5,
+      "remainingUsd": 3.5,
+      "expiresAt": "2026-12-13T06:08:20.486Z",
+      "revoked": true,
+      "calls": 1,
+      "ledger": [
+        {
+          "action": "pay_api",
+          "url": "https://api.example.com/data",
+          "amountUsd": 1.5,
+          "at": "2026-12-13T05:08:20.489Z"
+        }
+      ]
+    }
+  ]
+}
